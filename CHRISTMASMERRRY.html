@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Christmas 2025</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(
+        rgba(0, 70, 30, 0.7),
+        rgba(120, 0, 0, 0.7)
+    ),
+    url("https://images.unsplash.com/photo-1543589077-47d81606c1bf")
+    center / cover no-repeat;
+    overflow: hidden;
+    color: #2b0000;
+}
+
+
+.title {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 68px;
+    font-weight: bold;
+    color: gold;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+
+.name-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.name-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 28px;
+    border-radius: 20px;
+    border: none;
+    background: darkgreen;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+.main {
+    display: none;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+}
+
+
+.spotify-box {
+    width: 260px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.spotify-box h3 {
+    color: darkgreen;
+    margin-bottom: 10px;
+}
+
+.spotify-box a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.card {
+    width: 330px;
+    height: 280px;  
+    background: #f6f6f6; 
+    border-radius: 18px; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35); 
+    cursor: pointer; 
+    position: relative; 
+    overflow: hidden;
+
+
+}
+
+.card::before {
+    content: "Click to open";
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+}
+
+.card.open::before {
+    display: none;
+}
+
+.letter {
+    padding: 22px;
+    background: #fffaf0;
+    height: 100%;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 14px;
+
+    overflow-y: auto;        
+    scrollbar-width: thin;  
+}
+
+
+.letter::-webkit-scrollbar {
+    width: 6px;
+}
+.letter::-webkit-scrollbar-thumb {
+    background: rgba(120, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+
+
+.snowflake {
+    position: absolute;
+    top: 10px;
+    color: white;
+    font-size: 12px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+
+.reindeer {
+    position: absolute;
+    bottom: 10px;
+    width: 150px;
+}
+
+.left { left: 15px; }
+.right { right: 15px; }
+</style>
+</head>
+
+<body>
+
+<div class="title">Christmas 2025</div>
+
+
+<div class="name-screen" id="nameScreen">
+    <div class="name-box">
+        <h3>Merry Christmas 🎄</h3>
+        <p>Please enter your name</p>
+        <input id="nameInput" placeholder="Your name">
+        <button onclick="startCard()">Continue</button>
+    </div>
+</div>
+
+
+<div class="main" id="mainContent">
+
+
+    <div class="spotify-box">
+        <h3>🎵 Christmas Songs</h3>
+        <a href="https://open.spotify.com/album/2dVOCrxE8eoWgIEo6zYpbE?si=d9ii_wa5QhGVfF8OxlLVcw" target="_blank">
+            Open on Spotify
+        </a>
+    </div>
+
+
+    <div class="card" onclick="this.classList.toggle('open')">
+        <div class="letter" id="letterText"></div>
+    </div>
+
+</div>
+
+
+<img src="https://i.pinimg.com/originals/3f/5b/db/3f5bdbf6c1b1b44e7ad54cae764f7c2b.gif" class="reindeer left">
+<img src="https://i.pinimg.com/originals/35/fc/b4/35fcb4f1bb024910412ba657175d2f26.gif" class="reindeer right"> 
+
+
+<script>
+function startCard() {
+    const name = document.getElementById("nameInput").value.trim();
+    if (!name) return alert("Please enter your name");
+
+    document.getElementById("nameScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "flex";
+
+    document.getElementById("letterText").innerHTML = `
+    Dear ${name},<br><br>
+
+    Merry Christmas! 🎄✨<br><br>
+
+    I’m truly happy and grateful to be able to spend this beautiful season with you.
+    Thank you for being there with me throughout this year.<br><br>
+
+    As Christmas comes, I hope you feel the warmth of love, peace, and joy surrounding you.
+    May your heart be filled with happiness, your days with kindness,
+    and your nights with comfort.<br><br>
+
+    Thank you for being you, for staying, and for sharing this journey with me
+    up until Christmas and beyond.
+    May this holiday remind you how appreciated, cherished,
+    and loved you truly are.<br><br>
+
+    Wishing you a magical Christmas and a wonderful year ahead. 🎁🌟<br>
+    With love, warmth, and holiday cheer 💖
+    `;
+}
+
+
+for (let i = 0; i < 40; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (5 + Math.random() * 5) + "s";
+    snow.style.fontSize = (10 + Math.random() * 10) + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+
+</body>
+</html>
